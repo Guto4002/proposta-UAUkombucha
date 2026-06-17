@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Uau Kombucha — A bebida que te faz bem!</title>
+<meta name="description" content="Kombucha artesanal, fermentação 100% natural. Entrega em Caruaru. Peça pelo WhatsApp." />
+
+<!-- ===================== FONTES ===================== -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Caveat:wght@600;700&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* =====================================================================
+   UAU KOMBUCHA — protótipo single-file (42.dev)
+   Paleta extraída dos rótulos | mobile-first
+   ===================================================================== */
+:root{
+  --ink:#1c1a17;
+  --ink-soft:#4a463f;
+  --cream:#f4ecdc;
+  --cream-deep:#ece1cb;
+  --paper:#fffdf7;
+  --line:rgba(28,26,23,.12);
+
+  /* cores por sabor */
+  --gengibre:#c79a5e;
+  --maracuja:#d4a017;
+  --detox:#3fa873;
+  --uva:#a8447f;
+
+  --site-max-width:1120px;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 14px 40px -18px rgba(28,26,23,.35);
+
+  --font-display:'Fraunces',Georgia,serif;
+  --font-script:'Caveat',cursive;
+  --font-body:'Nunito Sans',system-ui,sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+section{scroll-margin-top:84px}
+
+.wrap{width:100%;max-width:var(--site-max-width);margin-inline:auto;padding-inline:22px}
+
+/* ===================== NAV ===================== */
+.nav{
+  position:sticky;top:0;z-index:60;
+  background:rgba(244,236,220,.86);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+.nav__in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:baseline;gap:7px;font-family:var(--font-display)}
+.brand b{font-size:1.55rem;font-weight:600;letter-spacing:-.02em;line-height:1}
+.brand span{font-size:.82rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft)}
+.nav__links{display:flex;align-items:center;gap:30px}
+.nav__links a{font-weight:600;font-size:.95rem;position:relative}
+.nav__links a::after{content:"";position:absolute;left:0;bottom:-5px;width:0;height:2px;background:var(--ink);transition:width .25s}
+.nav__links a:hover::after{width:100%}
+
+.cart-btn{position:relative;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--cream);padding:9px 16px;border-radius:40px;font-weight:700;font-size:.92rem}
+.cart-btn:hover{background:#000}
+.cart-btn .count{position:absolute;top:-7px;right:-7px;min-width:21px;height:21px;border-radius:50%;background:var(--uva);color:#fff;font-size:.72rem;font-weight:700;display:grid;place-items:center;padding:0 5px;transform:scale(0);transition:transform .2s}
+.cart-btn .count.on{transform:scale(1)}
+
+.hamb{display:none;flex-direction:column;gap:5px;padding:8px}
+.hamb span{width:24px;height:2px;background:var(--ink);border-radius:2px;transition:.25s}
+
+/* drawer de navegação mobile */
+.mnav{position:fixed;inset:66px 0 auto 0;z-index:55;background:var(--cream);border-bottom:1px solid var(--line);
+  transform:translateY(-120%);transition:transform .3s;padding:14px 22px 22px}
+.mnav.on{transform:translateY(0)}
+.mnav a{display:block;padding:13px 0;font-weight:700;font-size:1.05rem;border-bottom:1px solid var(--line)}
+.mnav a:last-child{border:none}
+
+/* ===================== HERO ===================== */
+.hero{position:relative;text-align:center;padding:64px 0 56px;overflow:hidden}
+.hero__mandala{position:absolute;top:50%;left:50%;width:min(720px,130vw);transform:translate(-50%,-50%);opacity:.06;pointer-events:none;color:var(--ink)}
+.hero__eyebrow{font-weight:700;letter-spacing:.2em;text-transform:uppercase;font-size:.78rem;color:var(--ink-soft)}
+.hero h1{font-family:var(--font-display);font-weight:600;font-size:clamp(2.6rem,8vw,4.6rem);line-height:.98;letter-spacing:-.03em;margin:14px 0 6px}
+.hero .script{font-family:var(--font-script);font-size:clamp(2rem,7vw,3.2rem);color:var(--detox);display:block;line-height:1;margin-bottom:18px;transform:rotate(-2.5deg)}
+.hero p{max-width:520px;margin:0 auto 26px;font-size:1.08rem;color:var(--ink-soft)}
+.hero__cta{display:inline-flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.btn{display:inline-flex;align-items:center;gap:9px;font-weight:700;padding:14px 26px;border-radius:44px;transition:transform .15s,box-shadow .2s}
+.btn:active{transform:scale(.97)}
+.btn--solid{background:var(--ink);color:var(--cream)}
+.btn--solid:hover{box-shadow:var(--shadow)}
+.btn--ghost{border:2px solid var(--ink);color:var(--ink)}
+.btn--ghost:hover{background:var(--ink);color:var(--cream)}
+
+.bottles{display:flex;justify-content:center;gap:-10px;margin-top:42px}
+.bottles svg{width:clamp(54px,15vw,82px);margin-inline:-6px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.12))}
+
+/* ===================== FAIXA "COMO FUNCIONA" ===================== */
+.feats{background:var(--ink);color:var(--cream)}
+.feats__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:42px 0}
+.feat{text-align:center;padding:8px 10px}
+.feat .ic{font-size:1.7rem;margin-bottom:8px}
+.feat h3{font-family:var(--font-display);font-weight:500;font-size:1.18rem;margin-bottom:4px}
+.feat p{font-size:.94rem;opacity:.8;line-height:1.5}
+
+/* ===================== CATÁLOGO ===================== */
+.shop{padding:62px 0 70px}
+.sec-head{text-align:center;margin-bottom:40px}
+.sec-head .eyebrow{font-weight:700;letter-spacing:.18em;text-transform:uppercase;font-size:.76rem;color:var(--ink-soft)}
+.sec-head h2{font-family:var(--font-display);font-weight:600;font-size:clamp(2rem,5vw,2.7rem);letter-spacing:-.02em;margin-top:6px}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(238px,1fr));gap:22px}
+
+.flavor{position:relative;background:var(--paper);border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  display:flex;flex-direction:column;transition:transform .25s,box-shadow .25s}
+.flavor:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+
+/* topo do card = o "rótulo" na cor do sabor */
+.flavor__label{position:relative;background:var(--c);padding:24px 20px 20px;text-align:center;color:#fff;overflow:hidden}
+.flavor__label::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(0,0,0,.10))}
+.flavor__mandala{position:absolute;top:50%;left:50%;width:230px;transform:translate(-50%,-50%);opacity:.16;color:#fff}
+.flavor__brand{position:relative;font-family:var(--font-display);font-weight:600;font-size:1.15rem;line-height:1}
+.flavor__brand span{display:block;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;font-weight:600;opacity:.92;margin-top:3px}
+.flavor__name{position:relative;font-family:var(--font-display);font-weight:600;font-size:1.9rem;margin:14px 0 2px;letter-spacing:-.01em;
+  text-shadow:0 1px 8px rgba(0,0,0,.18)}
+.flavor__vol{position:relative;font-size:.8rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;opacity:.92}
+
+/* PLACEHOLDER DE FOTO — trocar por <img class="flavor__photo" src="..."> da garrafa, se quiser */
+.flavor__photo{display:none}
+
+.flavor__body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:14px;flex:1}
+.flavor__desc{font-size:.92rem;color:var(--ink-soft);flex:1}
+.flavor__price{font-family:var(--font-display);font-weight:600;font-size:1.5rem}
+.flavor__price small{font-family:var(--font-body);font-weight:600;font-size:.8rem;color:var(--ink-soft);margin-left:4px}
+
+.row{display:flex;align-items:center;gap:12px}
+.stepper{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:40px;overflow:hidden}
+.stepper button{width:38px;height:38px;font-size:1.25rem;font-weight:700;color:var(--ink);display:grid;place-items:center}
+.stepper button:hover{background:var(--cream)}
+.stepper .q{min-width:30px;text-align:center;font-weight:700;font-size:1rem}
+.add{flex:1;background:var(--c);color:#fff;font-weight:700;border-radius:40px;padding:11px 14px;display:flex;align-items:center;justify-content:center;gap:8px;text-shadow:0 1px 4px rgba(0,0,0,.18);transition:filter .15s,transform .15s}
+.add:hover{filter:brightness(1.06)}
+.add:active{transform:scale(.97)}
+
+/* ===================== CARRINHO (drawer) ===================== */
+.scrim{position:fixed;inset:0;background:rgba(28,26,23,.45);z-index:70;opacity:0;visibility:hidden;transition:.25s}
+.scrim.on{opacity:1;visibility:visible}
+.cart{position:fixed;top:0;right:0;height:100%;width:min(420px,92vw);background:var(--cream);z-index:80;
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column}
+.cart.on{transform:translateX(0)}
+.cart__top{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--line)}
+.cart__top h3{font-family:var(--font-display);font-weight:600;font-size:1.4rem}
+.cart__close{font-size:1.5rem;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.cart__close:hover{background:var(--cream-deep)}
+
+.cart__items{flex:1;overflow-y:auto;padding:14px 22px;display:flex;flex-direction:column;gap:12px}
+.empty{text-align:center;color:var(--ink-soft);padding:50px 10px}
+.empty .big{font-size:2.4rem;margin-bottom:8px}
+
+.ci{display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius-sm);padding:12px}
+.ci__dot{width:42px;height:42px;border-radius:12px;background:var(--c);flex-shrink:0;display:grid;place-items:center;color:#fff;font-family:var(--font-display);font-weight:600;font-size:1.1rem;text-shadow:0 1px 3px rgba(0,0,0,.2)}
+.ci__info{flex:1;min-width:0}
+.ci__info b{font-weight:700;font-size:.98rem}
+.ci__info span{display:block;font-size:.82rem;color:var(--ink-soft)}
+.ci__qty{display:flex;align-items:center;gap:8px}
+.ci__qty button{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);font-weight:700;color:var(--ink)}
+.ci__qty button:hover{background:var(--cream)}
+.ci__qty .q{min-width:18px;text-align:center;font-weight:700;font-size:.9rem}
+
+/* entrega */
+.cart__deliv{border-top:1px solid var(--line);padding:18px 22px;background:var(--cream-deep)}
+.cart__deliv h4{font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:12px}
+.seg{display:flex;background:var(--cream);border-radius:40px;padding:4px;margin-bottom:14px;border:1px solid var(--line)}
+.seg button{flex:1;padding:9px;border-radius:40px;font-weight:700;font-size:.92rem;color:var(--ink-soft)}
+.seg button.on{background:var(--ink);color:var(--cream)}
+select{width:100%;font-family:inherit;font-size:1rem;font-weight:600;padding:12px 14px;border-radius:var(--radius-sm);border:1.5px solid var(--line);background:var(--paper);color:var(--ink)}
+.pickup-note{font-size:.9rem;color:var(--ink-soft);background:var(--paper);border:1px dashed var(--line);border-radius:var(--radius-sm);padding:12px 14px}
+.pay{margin-top:14px}
+.pay label{display:block;font-weight:700;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+
+/* totais + checkout */
+.cart__foot{border-top:1px solid var(--line);padding:18px 22px}
+.tline{display:flex;justify-content:space-between;font-size:.96rem;margin-bottom:7px;color:var(--ink-soft)}
+.tline.total{font-family:var(--font-display);font-weight:600;font-size:1.45rem;color:var(--ink);margin:10px 0 16px}
+.tline.total span:last-child{font-weight:600}
+.wpp{width:100%;background:#1faa55;color:#fff;font-weight:700;font-size:1.05rem;padding:15px;border-radius:44px;display:flex;align-items:center;justify-content:center;gap:10px;transition:filter .15s,transform .15s}
+.wpp:hover{filter:brightness(1.05)}
+.wpp:active{transform:scale(.98)}
+.wpp:disabled{background:#b9b3a6;cursor:not-allowed;filter:none;transform:none}
+
+/* ===================== FOOTER ===================== */
+.foot{background:var(--ink);color:var(--cream);padding:48px 0 30px;text-align:center}
+.foot .brand{justify-content:center;color:var(--cream);margin-bottom:14px}
+.foot .brand span{color:rgba(244,236,220,.7)}
+.foot p{opacity:.78;font-size:.95rem;margin-bottom:6px}
+.foot a.ig{display:inline-flex;align-items:center;gap:8px;font-weight:700;margin-top:8px}
+.foot__by{margin-top:26px;padding-top:18px;border-top:1px solid rgba(244,236,220,.16);font-size:.82rem;opacity:.6}
+
+/* reveal on scroll */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.in{opacity:1;transform:none}
+
+/* ===================== RESPONSIVO ===================== */
+@media(max-width:780px){
+  .nav__links a{display:none}
+  .hamb{display:flex}
+  .feats__grid{grid-template-columns:1fr;gap:6px;padding:32px 0}
+  .feat{display:flex;align-items:center;gap:14px;text-align:left;padding:10px 4px}
+  .feat .ic{margin:0;font-size:1.5rem}
+  .grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+  *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav">
+  <div class="wrap nav__in">
+    <a href="#topo" class="brand"><b>uau</b><span>Kombucha</span></a>
+    <nav class="nav__links">
+      <a href="#sabores">Sabores</a>
+      <a href="#como">Como funciona</a>
+      <button class="cart-btn" id="openCart" aria-label="Abrir carrinho">
+        🛒 Carrinho <span class="count" id="navCount">0</span>
+      </button>
+    </nav>
+    <button class="hamb" id="hamb" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav">
+  <a href="#sabores">Sabores</a>
+  <a href="#como">Como funciona</a>
+  <a href="#" id="mCart">Ver carrinho 🛒</a>
+</nav>
+
+<main id="topo">
+
+  <!-- ===================== HERO ===================== -->
+  <section class="hero">
+    <div class="hero__mandala" id="mandalaHero"></div>
+    <div class="wrap">
+      <p class="hero__eyebrow">Kombucha artesanal · Caruaru</p>
+      <h1>uau Kombucha</h1>
+      <span class="script">A bebida que te faz bem!</span>
+      <p>Fermentação 100% natural, viva e probiótica. Quatro sabores feitos com carinho, entregues geladinhos na sua casa.</p>
+      <div class="hero__cta">
+        <a href="#sabores" class="btn btn--solid">Ver sabores</a>
+        <a href="#como" class="btn btn--ghost">Como funciona</a>
+      </div>
+      <div class="bottles" id="heroBottles"></div>
+    </div>
+  </section>
+
+  <!-- ===================== COMO FUNCIONA ===================== -->
+  <section class="feats" id="como">
+    <div class="wrap">
+      <div class="feats__grid">
+        <div class="feat reveal"><div class="ic">🌱</div><h3>100% natural</h3><p>Fermentação viva, sem conservantes. Produzido com consciência.</p></div>
+        <div class="feat reveal"><div class="ic">🦠</div><h3>Probiótica</h3><p>Cultura simbiótica que faz bem pro seu intestino e imunidade.</p></div>
+        <div class="feat reveal"><div class="ic">🛵</div><h3>Entrega em Caruaru</h3><p>Monte seu carrinho e finalize direto no WhatsApp. Simples assim.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CATÁLOGO ===================== -->
+  <section class="shop" id="sabores">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="eyebrow">Escolha seu sabor</p>
+        <h2>Nossos sabores</h2>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer class="foot">
+  <div class="wrap">
+    <a href="#topo" class="brand"><b>uau</b><span>Kombucha</span></a>
+    <p>A bebida que te faz bem! · Fermentação 100% natural</p>
+    <p>Entrega em Caruaru · Pedidos pelo WhatsApp</p>
+    <a class="ig" href="https://instagram.com/uaukombucha" target="_blank" rel="noopener">📸 @uaukombucha</a>
+    <p class="foot__by">Site desenvolvido por 42.dev</p>
+  </div>
+</footer>
+
+<!-- ===================== CARRINHO ===================== -->
+<div class="scrim" id="scrim"></div>
+<aside class="cart" id="cart" aria-label="Carrinho de compras">
+  <div class="cart__top">
+    <h3>Seu pedido</h3>
+    <button class="cart__close" id="closeCart" aria-label="Fechar">✕</button>
+  </div>
+
+  <div class="cart__items" id="cartItems"></div>
+
+  <div class="cart__deliv" id="delivBox">
+    <h4>Entrega</h4>
+    <div class="seg">
+      <button id="segEntrega" class="on">🛵 Entrega</button>
+      <button id="segRetira">🏠 Retirada</button>
+    </div>
+    <div id="bairroWrap">
+      <select id="bairro">
+        <option value="">Selecione seu bairro…</option>
+      </select>
+    </div>
+    <div id="pickupWrap" class="pickup-note" hidden>
+      Retirada no local, sem taxa. Combine o horário pelo WhatsApp ao finalizar.
+    </div>
+    <div class="pay">
+      <label for="pay">Forma de pagamento</label>
+      <select id="pay">
+        <option>Pix</option>
+        <option>Dinheiro</option>
+        <option>Cartão na entrega</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="cart__foot">
+    <div class="tline"><span>Subtotal</span><span id="tSub">R$ 0,00</span></div>
+    <div class="tline"><span id="tFreteLabel">Entrega</span><span id="tFrete">—</span></div>
+    <div class="tline total"><span>Total</span><span id="tTotal">R$ 0,00</span></div>
+    <button class="wpp" id="checkout" disabled>📲 Finalizar no WhatsApp</button>
+  </div>
+</aside>
+
+<script>
+/* =====================================================================
+   CONFIGURAÇÃO — EDITE AQUI (tudo num lugar só)
+   ===================================================================== */
+const CONFIG = {
+  // WhatsApp de destino: só números, com 55 (Brasil) + DDD. Ex.: 5581999998888
+  whatsapp: '5581900000000',           // <-- TROCAR pelo WhatsApp da cliente
+
+  // PRODUTOS — preços de exemplo, ajustar conforme a cliente definir
+  produtos: [
+    { id:'gengibre', nome:'Gengibre', volume:'300ml', preco:12.00, cor:'#c79a5e',
+      desc:'Picância equilibrada do gengibre fresco. Refrescante e revigorante.' },
+    { id:'maracuja', nome:'Maracujá', volume:'300ml', preco:12.00, cor:'#d4a017',
+      desc:'Acidez tropical do maracujá. Doce na medida, perfeita pra qualquer hora.' },
+    { id:'detox',    nome:'Detox',    volume:'300ml', preco:12.00, cor:'#3fa873',
+      desc:'Blend verde leve e herbal. A favorita de quem busca leveza.' },
+    { id:'uva',      nome:'Uva',      volume:'300ml', preco:12.00, cor:'#a8447f',
+      desc:'Encorpada e frutada. O sabor mais cheio de personalidade da casa.' },
+  ],
+
+  // COMBOS (opcional) — descomente/edite se a cliente quiser kits
+  combos: [
+    // { id:'kit4', nome:'Kit Degustação', volume:'4x 300ml', preco:44.00, cor:'#1c1a17',
+    //   desc:'Um de cada sabor. Ideal pra experimentar tudo (e economizar).' },
+  ],
+
+  // BAIRROS + TAXAS — exemplos de Caruaru com valores fictícios. Trocar pela lista real.
+  bairros: [
+    { nome:'Centro',               taxa:5.00 },
+    { nome:'Maurício de Nassau',   taxa:6.00 },
+    { nome:'Universitário',        taxa:7.00 },
+    { nome:'Indianópolis',         taxa:6.00 },
+    { nome:'Petrópolis',           taxa:7.00 },
+    { nome:'São Francisco',        taxa:6.00 },
+    { nome:'Kennedy',              taxa:8.00 },
+    { nome:'Maurício de Nassau II',taxa:8.00 },
+    { nome:'Salgado',              taxa:9.00 },
+    { nome:'Boa Vista',            taxa:8.00 },
+    { nome:'Outro bairro (combinar pelo WhatsApp)', taxa:null },
+  ],
+};
+
+/* =====================================================================
+   MANDALA decorativa (SVG reutilizável)
+   ===================================================================== */
+function mandala(){
+  let petals='';
+  for(let i=0;i<12;i++){
+    const a=i*30;
+    petals+=`<path d="M100 100 C 88 58, 112 58, 100 28 C 88 58, 112 58, 100 100 Z" transform="rotate(${a} 100 100)"/>`;
+  }
+  return `<svg viewBox="0 0 200 200" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="100" cy="100" r="14" fill="none" stroke="currentColor" stroke-width="2"/>
+    <circle cx="100" cy="100" r="7"/>
+    <g opacity=".9">${petals}</g>
+    <circle cx="100" cy="100" r="78" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 5"/>
+  </svg>`;
+}
+function bottle(color){
+  return `<svg viewBox="0 0 60 150" xmlns="http://www.w3.org/2000/svg">
+    <rect x="24" y="2" width="12" height="12" rx="2" fill="${color}"/>
+    <path d="M22 14 h16 v8 c0 4 6 8 6 16 v104 c0 4 -3 6 -6 6 h-16 c-3 0 -6 -2 -6 -6 V38 c0 -8 6 -12 6 -16 Z" fill="${color}"/>
+    <rect x="14" y="60" width="32" height="56" rx="4" fill="#fffdf7" opacity=".92"/>
+    <circle cx="30" cy="80" r="9" fill="none" stroke="${color}" stroke-width="1.5"/>
+    <circle cx="30" cy="80" r="3" fill="${color}"/>
+    <rect x="20" y="96" width="20" height="3" rx="1.5" fill="${color}"/>
+    <rect x="23" y="103" width="14" height="2.5" rx="1.25" fill="${color}" opacity=".7"/>
+  </svg>`;
+}
+
+/* =====================================================================
+   ESTADO + RENDER
+   ===================================================================== */
+const ALL = [...CONFIG.produtos, ...CONFIG.combos];
+const cart = {};            // id -> qty
+let mode = 'entrega';       // 'entrega' | 'retira'
+
+const BRL = n => 'R$ ' + n.toFixed(2).replace('.', ',');
+const $ = s => document.querySelector(s);
+
+// hero
+$('#mandalaHero').innerHTML = mandala();
+$('#heroBottles').innerHTML = CONFIG.produtos.map(p=>bottle(p.cor)).join('');
+
+// catálogo
+$('#grid').innerHTML = ALL.map(p=>`
+  <article class="flavor reveal" style="--c:${p.cor}">
+    <div class="flavor__label">
+      <div class="flavor__mandala">${mandala()}</div>
+      <p class="flavor__brand">uau<span>Kombucha</span></p>
+      <h3 class="flavor__name">${p.nome}</h3>
+      <p class="flavor__vol">${p.volume} · 100% natural</p>
+    </div>
+    <div class="flavor__body">
+      <p class="flavor__desc">${p.desc}</p>
+      <p class="flavor__price">${BRL(p.preco)}<small>/ unidade</small></p>
+      <div class="row">
+        <div class="stepper">
+          <button aria-label="menos" data-dec="${p.id}">−</button>
+          <span class="q" id="q-${p.id}">0</span>
+          <button aria-label="mais" data-inc="${p.id}">+</button>
+        </div>
+        <button class="add" data-add="${p.id}">Adicionar</button>
+      </div>
+    </div>
+  </article>`).join('');
+
+// bairros
+$('#bairro').insertAdjacentHTML('beforeend',
+  CONFIG.bairros.map((b,i)=>`<option value="${i}">${b.nome}${b.taxa!=null?' — '+BRL(b.taxa):''}</option>`).join(''));
+
+/* ---- interações do catálogo ---- */
+function find(id){return ALL.find(p=>p.id===id)}
+function setQ(id,v){cart[id]=Math.max(0,v); if(cart[id]===0)delete cart[id]; sync()}
+
+document.addEventListener('click',e=>{
+  const inc=e.target.dataset.inc, dec=e.target.dataset.dec, add=e.target.dataset.add;
+  if(inc) setQ(inc,(cart[inc]||0)+1);
+  if(dec) setQ(dec,(cart[dec]||0)-1);
+  if(add){ if(!cart[add])setQ(add,1); openCart(); }
+});
+
+/* ---- sincroniza tudo ---- */
+function sync(){
+  // contadores no card
+  ALL.forEach(p=>{const el=$('#q-'+p.id); if(el)el.textContent=cart[p.id]||0;});
+  // contador nav
+  const count=Object.values(cart).reduce((a,b)=>a+b,0);
+  const nc=$('#navCount'); nc.textContent=count; nc.classList.toggle('on',count>0);
+  renderCart();
+}
+
+function freteAtual(){
+  if(mode==='retira') return 0;
+  const idx=$('#bairro').value;
+  if(idx==='') return null;
+  return CONFIG.bairros[idx].taxa; // pode ser null = combinar
+}
+
+function renderCart(){
+  const items=Object.entries(cart);
+  const box=$('#cartItems');
+  if(items.length===0){
+    box.innerHTML=`<div class="empty"><div class="big">🫧</div>Seu carrinho está vazio.<br>Escolha um sabor pra começar!</div>`;
+  } else {
+    box.innerHTML=items.map(([id,q])=>{const p=find(id);return `
+      <div class="ci" style="--c:${p.cor}">
+        <div class="ci__dot">${p.nome[0]}</div>
+        <div class="ci__info"><b>${p.nome}</b><span>${p.volume} · ${BRL(p.preco)}</span></div>
+        <div class="ci__qty">
+          <button data-dec="${id}">−</button><span class="q">${q}</span><button data-inc="${id}">+</button>
+        </div>
+      </div>`}).join('');
+  }
+  // totais
+  const sub=items.reduce((s,[id,q])=>s+find(id).preco*q,0);
+  const frete=freteAtual();
+  $('#tSub').textContent=BRL(sub);
+  $('#tFreteLabel').textContent = mode==='retira' ? 'Retirada' : 'Entrega';
+  if(mode==='retira'){ $('#tFrete').textContent='Grátis'; }
+  else if(frete===null){ $('#tFrete').textContent = $('#bairro').value==='' ? '—' : 'a combinar'; }
+  else { $('#tFrete').textContent=BRL(frete); }
+  const total = sub + (frete||0);
+  $('#tTotal').textContent=BRL(total);
+
+  // habilita checkout
+  const ok = items.length>0 && (mode==='retira' || $('#bairro').value!=='');
+  $('#checkout').disabled=!ok;
+}
+
+/* ---- entrega vs retirada ---- */
+$('#segEntrega').onclick=()=>{mode='entrega';$('#segEntrega').classList.add('on');$('#segRetira').classList.remove('on');
+  $('#bairroWrap').hidden=false;$('#pickupWrap').hidden=true;renderCart();};
+$('#segRetira').onclick=()=>{mode='retira';$('#segRetira').classList.add('on');$('#segEntrega').classList.remove('on');
+  $('#bairroWrap').hidden=true;$('#pickupWrap').hidden=false;renderCart();};
+$('#bairro').onchange=renderCart;
+
+/* ---- checkout WhatsApp ---- */
+$('#checkout').onclick=()=>{
+  const items=Object.entries(cart);
+  const sub=items.reduce((s,[id,q])=>s+find(id).preco*q,0);
+  const frete=freteAtual();
+  const total=sub+(frete||0);
+
+  let msg='Olá, Uau Kombucha! 🫧 Quero fazer um pedido:\n\n';
+  items.forEach(([id,q])=>{const p=find(id);
+    msg+=`• ${q}x ${p.nome} (${p.volume}) — ${BRL(p.preco*q)}\n`;});
+  msg+=`\nSubtotal: ${BRL(sub)}\n`;
+  if(mode==='retira'){
+    msg+='Entrega: Retirada no local (sem taxa)\n';
+  } else {
+    const b=CONFIG.bairros[$('#bairro').value];
+    msg+=`Bairro: ${b.nome}\n`;
+    msg+= b.taxa!=null ? `Taxa de entrega: ${BRL(b.taxa)}\n` : 'Taxa de entrega: a combinar\n';
+  }
+  msg+=`Total${frete===null&&mode!=='retira'?' (sem a taxa)':''}: ${BRL(total)}\n`;
+  msg+=`Forma de pagamento: ${$('#pay').value}\n`;
+
+  window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`,'_blank');
+};
+
+/* ---- abrir/fechar drawer ---- */
+function openCart(){$('#cart').classList.add('on');$('#scrim').classList.add('on');document.body.style.overflow='hidden';}
+function closeCart(){$('#cart').classList.remove('on');$('#scrim').classList.remove('on');document.body.style.overflow='';}
+$('#openCart').onclick=openCart;
+$('#closeCart').onclick=closeCart;
+$('#scrim').onclick=closeCart;
+
+/* ---- menu mobile (dropdown de navegação real) ---- */
+const hamb=$('#hamb'), mnav=$('#mnav');
+hamb.onclick=()=>{mnav.classList.toggle('on');hamb.classList.toggle('on');};
+mnav.querySelectorAll('a').forEach(a=>a.onclick=()=>{mnav.classList.remove('on');hamb.classList.remove('on');});
+$('#mCart').onclick=e=>{e.preventDefault();openCart();};
+
+/* ---- reveal on scroll ---- */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+sync();
+</script>
+</body>
+</html>
